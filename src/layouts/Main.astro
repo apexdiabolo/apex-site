@@ -1,0 +1,22 @@
+---
+import Default from './Default.astro';
+import Navigation from '../components/Navigation.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Default title={title} description={description}>
+  <div class="nav">
+    <Navigation />
+  </div>
+  <hr />
+  <div class="spacer"></div>
+  <div id="main-content">
+    <slot />
+  </div>
+</Default>
